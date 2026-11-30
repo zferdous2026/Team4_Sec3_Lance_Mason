@@ -21,7 +21,7 @@ View(SKINXFAM)
 
 
 #Breastfeeding VS Peanut, DONE (datawise)
-SKINXFAM %>% 
+BFxP <- SKINXFAM %>% 
   filter(PNTWHL != 0, !is.na(BFAGEST), !is.na(PNTWHL)) %>%
   ggplot(aes(x = BFAGEST, y = PNTWHL)) +
   geom_jitter(
@@ -64,7 +64,7 @@ SKINXFAM %>%
   )
 
 #Foods VS Peanut, DONE
-SKINXFAM %>% 
+FOODxP <- SKINXFAM %>% 
   filter(PNTWHL != 0, !is.na(NFOODS), !is.na(PNTWHL)) %>%
   group_by(NFOODS) %>%
   mutate(label = paste0(NFOODS, "\n(n=", n(), ")")) %>%
@@ -109,7 +109,7 @@ SKINXFAM %>%
   )
 
 #Cigarettes VS Peanut, also sort of meh
-SKINXFAM %>% 
+CIGxP <- SKINXFAM %>% 
   filter(
     PNTWHL != 0,
     CGRTNUM != 0,
@@ -159,7 +159,7 @@ SKINXFAM %>%
   )
 
 #Earliest Solids VS Peanut
-SKINXFAM %>%
+ESOLxP <- SKINXFAM %>%
   filter(
     PNTWHL != 0,
     !is.na(PNTWHL),
@@ -208,7 +208,7 @@ SKINXFAM %>%
   )
 
 #Birth Type vs Allergic Percent
-SKINXFAM %>%
+BIRTHxAL <- SKINXFAM %>%
   filter(!is.na(BIRTH), !is.na(allergy_status)) %>%
   ggplot(aes(x = BIRTH, fill = allergy_status)) +
   geom_bar(position = "fill", width = 0.65, color = "white") +
@@ -249,7 +249,7 @@ SKINXFAM %>%
   )
 
 #Smokers in House vs Allergic Percent
-SKINXFAM %>%
+SMOKxAL <- SKINXFAM %>%
   filter(!is.na(DADFD), !is.na(allergy_status)) %>%
   ggplot(aes(x = DADFD, fill = allergy_status)) +
   geom_bar(position = "fill", width = 0.65, color = "white") +
@@ -290,7 +290,7 @@ SKINXFAM %>%
   )
 
 #Father Food Allergy vs Allergic Percent
-SKINXFAM %>%
+DADAxAL <- SKINXFAM %>%
   filter(!is.na(DADFD), !is.na(allergy_status)) %>%
   ggplot(aes(x = DADFD, fill = allergy_status)) +
   geom_bar(position = "fill", width = 0.65, color = "white") +
@@ -331,7 +331,7 @@ SKINXFAM %>%
   )
 
 #Mother Food Allergy vs Allergic Percent
-SKINXFAM %>%
+MOMAxAL <- SKINXFAM %>%
   filter(!is.na(MOMFD), !is.na(allergy_status)) %>%
   ggplot(aes(x = MOMFD, fill = allergy_status)) +
   geom_bar(position = "fill", width = 0.65, color = "white") +
@@ -372,7 +372,7 @@ SKINXFAM %>%
   )
 
 #Formula Given vs Allergic Percent
-SKINXFAM %>%
+FORMxAL <- SKINXFAM %>%
   filter(!is.na(FRMULA), !is.na(allergy_status)) %>%
   ggplot(aes(x = FRMULA, fill = allergy_status)) +
   geom_bar(position = "fill", width = 0.65, color = "white") +
