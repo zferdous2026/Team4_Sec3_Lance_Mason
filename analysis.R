@@ -250,8 +250,8 @@ BIRTHxAL <- SKINXFAM %>%
 
 #Smokers in House vs Allergic Percent
 SMOKxAL <- SKINXFAM %>%
-  filter(!is.na(DADFD), !is.na(allergy_status)) %>%
-  ggplot(aes(x = DADFD, fill = allergy_status)) +
+  filter(!is.na(SMKHSYN), !is.na(allergy_status)) %>%
+  ggplot(aes(x = SMKHSYN, fill = allergy_status)) +
   geom_bar(position = "fill", width = 0.65, color = "white") +
   scale_y_continuous(
     labels = scales::percent,
