@@ -10,7 +10,31 @@ LEAPDisplay <- navbarPage(
   title = "LEAP Data Display",
   
   tabPanel(
-    title = "Homepage",
+    title = "Home",
+    fluidPage(
+      div(
+        style = "text-align: right; color: #666; font-size: 0.9em; margin-top: 10px;",
+        "Page Visits: ", strong(textOutput("visit_count", inline = TRUE))
+      ),
+      
+      div(
+        style = "max-width: 800px; margin: 20px auto 40px auto; text-align: center;",
+        
+        tags$img(
+          src = "Picture1.jpg",
+          alt = "LEAP Data Exploration Console",
+          style = "width: 100%; max-width: 350px; height: auto; display: block; margin: 0 auto 24px auto; border-radius: 8px;"
+        ),
+        
+        h2("Welcome to the LEAP data exploration console.", style = "margin-bottom: 20px;"),
+        
+        p("This website allows you to look at whether different biological and environmental changes are correlated with an increase in peanut allergy occurrence and peanut allergy intensity. Peanut allergy intensity is indicated by “Peanut Wheal Size”."),
+        
+        p("Our study considers data from the LEAP (Learning Early About Peanut Allergy) study published in 2015 by the New England Journal of Medicine."),
+        
+        p("Click on the tabs above to explore the data, learn more about the LEAP study, or meet the authors of this website.")
+      )
+    )
   ),
   
   navbarMenu(
@@ -170,6 +194,15 @@ LEAPDisplay <- navbarPage(
   
   tabPanel(
     title = "Impacts",
+    fluidPage(
+      h3("Discussion"),
+      p("The information presented on this website is to help parents identify what behavioral and genetic changes are correlated with an increased chance of food allergy in their children."),
+      
+      br(),
+      
+      h3("Limitations"),
+      p("It is important to note that this data is correlational and from a single study at one hospital. Larger and more diverse population groups should be explored to confirm our findings. Additionally, all participants were at high risk of allergy.")
+    )
   ),
   
   navbarMenu(
@@ -203,7 +236,7 @@ LEAPDisplay <- navbarPage(
                )
              )
     ),
-    tabPanel("About the Data",fluidPage(
+    tabPanel("About the Data", fluidPage(
       div(
         style = "max-width: 800px; margin: 0 auto 40px auto;",
         h2("About the Data"),
@@ -224,10 +257,31 @@ LEAPDisplay <- navbarPage(
         p(
           "Figure 1: Location map displaying King's College Hospital with reference to the greater United Kingdom.",
           style = "text-align: center; color: #666; font-size: 0.9em;"
+        ),
+        br(),
+        h4("Dataset Links"),
+        p("The two datasets used are linked below and can be accessed on TrialShare with an account and upon agreeance to the terms of service."),
+        p(
+          strong("Skin test: "),
+          tags$a(
+            href = "https://www.itntrialshare.org/study/Studies/ITN019ADPUBLIC/Study%20Data/dataset.view?datasetId=7",
+            "https://www.itntrialshare.org/study/Studies/ITN019ADPUBLIC/Study%20Data/dataset.view?datasetId=7",
+            target = "_blank",
+            style = "word-break: break-all;"
+          )
+        ),
+        p(
+          strong("Demographics: "),
+          tags$a(
+            href = "https://www.itntrialshare.org/study/Studies/ITN019ADPUBLIC/Study%20Data/dataset.view?datasetId=1",
+            "https://www.itntrialshare.org/study/Studies/ITN019ADPUBLIC/Study%20Data/dataset.view?datasetId=1",
+            target = "_blank",
+            style = "word-break: break-all;"
+          )
         )
       )
-    )
-    ),
+    )),
+    
     tabPanel(
       "Acknowledgements",
       fluidPage(
@@ -240,9 +294,107 @@ LEAPDisplay <- navbarPage(
     )
   ),
   
-  navbarMenu(
+  tabPanel(
     title = "Citations",
-    tabPanel("Citations")
+    fluidPage(
+      tags$style(HTML("
+      .bibliography-container {
+        max-width: 850px;
+        margin: 20px auto;
+      }
+      .citation {
+        padding-left: 36px;
+        text-indent: -36px;
+        line-height: 1.8;
+        margin-bottom: 14px;
+      }
+    ")),
+      
+      div(
+        class = "bibliography-container",
+        h3("Works Cited", style = "text-align: center; margin-bottom: 24px;"),
+        
+        p(
+          class = "citation",
+          "Committee on Food Allergies: Global Burden, Causes, Treatment, Prevention, and Public Policy, et al. ",
+          em("Finding a Path to Safety in Food Allergy: Assessment of the Global Burden, Causes, Prevention, Management, and Public Policy"),
+          ". Edited by Virginia A. Stallings and Maria P. Oria, National Academies Press, 2017. ",
+          em("DOI.org"), ", ",
+          tags$a(href = "https://doi.org/10.17226/23658", "https://doi.org/10.17226/23658", target = "_blank"), "."
+        ),
+        
+        p(
+          class = "citation",
+          "Fleischer, David M., et al. “Primary Prevention of Allergic Disease Through Nutritional Interventions.” ",
+          em("The Journal of Allergy and Clinical Immunology: In Practice"),
+          ", vol. 1, no. 1, Jan. 2013, pp. 29–36. ",
+          em("DOI.org"), ", ",
+          tags$a(href = "https://doi.org/10.1016/j.jaip.2012.09.003", "https://doi.org/10.1016/j.jaip.2012.09.003", target = "_blank"), "."
+        ),
+        
+        p(
+          class = "citation",
+          "Hoel, Sveinung T., et al. “Birth Mode Is Associated with Development of Atopic Dermatitis in Infancy and Early Childhood.” ",
+          em("Journal of Allergy and Clinical Immunology: Global"),
+          ", vol. 2, no. 3, Aug. 2023, p. 100104. ",
+          em("DOI.org"), ", ",
+          tags$a(href = "https://doi.org/10.1016/j.jacig.2023.100104", "https://doi.org/10.1016/j.jacig.2023.100104", target = "_blank"), "."
+        ),
+        
+        p(
+          class = "citation",
+          "Kantor, Robert, et al. “Association of Atopic Dermatitis with Smoking: A Systematic Review and Meta-Analysis.” ",
+          em("Journal of the American Academy of Dermatology"),
+          ", vol. 75, no. 6, Dec. 2016, pp. 1119-1125.e1. ",
+          em("DOI.org"), ", ",
+          tags$a(href = "https://doi.org/10.1016/j.jaad.2016.07.017", "https://doi.org/10.1016/j.jaad.2016.07.017", target = "_blank"), "."
+        ),
+        
+        p(
+          class = "citation",
+          "“LactFact: Duration of Time That Food Proteins Are in Breastmilk.” ",
+          em("IABLE"), ", ",
+          tags$a(href = "https://lacted.org/podcast/lactfact-duration-of-time-that-food-proteins-are-in-breastmilk/", "https://lacted.org/podcast/lactfact-duration-of-time-that-food-proteins-are-in-breastmilk/", target = "_blank"),
+          ". Accessed 30 Nov. 2026."
+        ),
+        
+        p(
+          class = "citation",
+          "Lv, YuXin, et al. “Associations between Diet Diversity during Infancy and Atopic Disease in Later Life: Systematic Review.” ",
+          em("Journal of Allergy and Clinical Immunology: Global"),
+          ", vol. 3, no. 2, May 2024, p. 100221. ",
+          em("DOI.org"), ", ",
+          tags$a(href = "https://doi.org/10.1016/j.jacig.2024.100221", "https://doi.org/10.1016/j.jacig.2024.100221", target = "_blank"), "."
+        ),
+        
+        p(
+          class = "citation",
+          "Neu, Josef, and Jona Rushing. “Cesarean Versus Vaginal Delivery: Long-Term Infant Outcomes and the Hygiene Hypothesis.” ",
+          em("Clinics in Perinatology"),
+          ", vol. 38, no. 2, June 2011, pp. 321–31. ",
+          em("DOI.org"), ", ",
+          tags$a(href = "https://doi.org/10.1016/j.clp.2011.03.008", "https://doi.org/10.1016/j.clp.2011.03.008", target = "_blank"), "."
+        ),
+        
+        p(
+          class = "citation",
+          "Nilsson, Jennie K., et al. “Infant Formula Introduced Within 24 Hours of Birth Increases Egg Allergy Risk.” ",
+          em("The Journal of Allergy and Clinical Immunology: In Practice"),
+          ", vol. 14, no. 11, Nov. 2026, pp. 2678–85. ",
+          em("DOI.org"), ", ",
+          tags$a(href = "https://doi.org/10.1016/j.jaip.2026.08.040", "https://doi.org/10.1016/j.jaip.2026.08.040", target = "_blank"), "."
+        ),
+        
+        p(
+          class = "citation",
+          "Ravn, Nina H., et al. “How Does Parental History of Atopic Disease Predict the Risk of Atopic Dermatitis in a Child? A Systematic Review and Meta-Analysis.” ",
+          em("Journal of Allergy and Clinical Immunology"),
+          ", vol. 145, no. 4, Apr. 2020, pp. 1182–93. ",
+          em("DOI.org"), ", ",
+          tags$a(href = "https://doi.org/10.1016/j.jaci.2019.12.899", "https://doi.org/10.1016/j.jaci.2019.12.899", target = "_blank"), "."
+        )
+      )
+    )
   )
 )
 
