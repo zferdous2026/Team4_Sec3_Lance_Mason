@@ -24,7 +24,7 @@ LEAPDisplay <- navbarPage(
           plotOutput("bf_plot", height = "550px"),
           br(),
           h4("Description"),
-          p("description text"),
+          p("The age that breast feeding was stopped is slightly negatively correlated with the size of the subject’s peanut wheal."),
           h4("Context"),
           p("Data on whether peanut protein crosses into the breast milk is unclear, so we cannot confirm the presence of peanut protein in breast milk. (“LactFact”)"),
           p("https://lacted.org/podcast/lactfact-duration-of-time-that-food-proteins-are-in-breastmilk/"),
@@ -40,7 +40,7 @@ LEAPDisplay <- navbarPage(
           plotOutput("food_plot", height = "550px"),
           br(),
           h4("Description"),
-          p("Describe how relative peanut allergy intensity varies across the number of foods introduced into the infant diet by 3 months of age."),
+          p("Our data does not indicate an association between the number of foods in a subject’s diet at baseline and the Peanut Wheal size. We would expect patients who have not been exposed to as many foods to be more likely to have a peanut allergy, but that is not supported here. The large peanut wheal for patients with 1 food in their diet does not have enough power to show correlation because there were only 4 patients in this group. "),
           h4("Context"),
           p("An Increase in the diversity of foods in a baby’s diet decreases their likelihood of developing food allergy. (Lv et al.)"),
           p("https://pmc.ncbi.nlm.nih.gov/articles/PMC10912459/")
@@ -56,7 +56,7 @@ LEAPDisplay <- navbarPage(
           plotOutput("cig_plot", height = "550px"),
           br(),
           h4("Description"),
-          p("Describe how relative peanut allergy intensity compares across weekly household cigarette counts."),
+          p("A negative correlation is associated between the number of cigarettes smoked in the house and the size of the peanut wheal. This goes against what we predicted based on the research below."),
           h4("Context"),
           p("Passive exposure to smoking, but not maternal smoking during pregnancy has an effect on the likelihood of developing a food allergy. (Kantor et al.)"),
           p("https://pmc.ncbi.nlm.nih.gov/articles/PMC5216172/")
@@ -72,9 +72,9 @@ LEAPDisplay <- navbarPage(
           plotOutput("solids_plot", height = "550px"),
           br(),
           h4("Description"),
-          p("Describe how relative peanut allergy intensity relates to the age at which solid foods were first introduced."),
+          p("There is no trend between the age solids were introduced to subjects and the size of their peanut wheal."),
           h4("Context"),
-          p("Add background context on complementary feeding timing and early allergen introduction in high-risk infants from the LEAP study.")
+          p("Exposure to food proteins at a young age decreases the likelihood that an individual will become allergic to them. This makes the age a diet of solids was introduced relevant as an indication of potential diet diversity (Fleischer et al.)")
         )
       )
     )
@@ -91,7 +91,7 @@ LEAPDisplay <- navbarPage(
           plotOutput("formula_plot", height = "550px"),
           br(),
           h4("Description"),
-          p("Add a brief explanation of what this chart displays, including the variables on each axis, sample size, and key patterns in peanut allergy occurrence across formula feeding groups."),
+          p("Our study does not indicate a significant correlation between babies consuming formula and food allergy. Research on the impact of formula on food allergy indicates only specific situations in which the occurrence of allergy is effected by the use of formula."),
           h4("Context"),
           p("According to the source below, using baby formula in the first few days of life is associated with an increase in the likelihood of food allergy.
             Because baby formula uses consistent regulated food products, we want to explore if babies fed formula have a higher likelihood of developing food allergies. This is important considering exposure to more foods in linked to lesser chance of food allergy."),
@@ -108,7 +108,7 @@ LEAPDisplay <- navbarPage(
           plotOutput("smoke_plot", height = "550px"),
           br(),
           h4("Description"),
-          p("Add a brief explanation of what this chart displays, including the variables on each axis, sample size, and key patterns in peanut allergy occurrence by household smoking status."),
+          p("Smoking in the house is significantly correlated with an increased likelihood of peanut allergy. This is in line with what we expected to see based on the research below."),
           h4("Context"),
           p("Because smoking is associated with so many negative health outcomes, we decided to explore whether parental smoking during pregnancy influences the likelihood the baby develops allergies. Studies indicate that maternal smoking of cigarettes during pregnancy does not affect the likelihood of allergies. 
             The mother smoking during pregnancy does not significantly affect the likelihood a baby will be allergic to peanuts according to the source below."),
@@ -125,7 +125,7 @@ LEAPDisplay <- navbarPage(
           plotOutput("birth_plot", height = "550px"),
           br(),
           h4("Description"),
-          p("Add a brief explanation of what this chart displays, including the variables on each axis, sample size, and key patterns across delivery methods."),
+          p("There is an insignificant increase in the likelihood of having a food allergy when babies are born via C-section. The direction of this trend is in line with what we expect, but more data would need to be collected to confirm the significance of this trend in our study."),
           h4("Context"),
           p("During natural birth a baby is exposed to bacteria and microbiomes that are beneficial to the development of their gut microbiome and support their immune system. Since food allergy is a disease of the immune system, we are interested in how having a C section may influence the presence of allergies. (Neu and Rushing)"),
           p("https://pmc.ncbi.nlm.nih.gov/articles/PMC3110651/")
@@ -141,7 +141,7 @@ LEAPDisplay <- navbarPage(
           plotOutput("mom_plot", height = "550px"),
           br(),
           h4("Description"),
-          p("Add a brief explanation of what this chart displays, including the variables on each axis, sample size, and key patterns based on maternal food allergy history."),
+          p("Having a mother with a food allergy is significantly correlated with an increased likelihood of peanut allergy. This is in line with what we expected to see based on other research linking allergies to genetic factors."),
           h4("Context"),
           p("Food allergies have both genetic and environmental factors, so we wanted to see if patients in this group with peanut allergies align with this trend. (Committee on Food Allergies: Global Burden, Causes, Treatment, Prevention, and Public Policy et al.)
             The source below indicates that this does have an impact."),
@@ -158,7 +158,7 @@ LEAPDisplay <- navbarPage(
           plotOutput("dad_plot", height = "550px"),
           br(),
           h4("Description"),
-          p("Add a brief explanation of what this chart displays, including the variables on each axis, sample size, and key patterns based on paternal food allergy history."),
+          p("Having a father with a food allergy is significantly correlated with an increased likelihood of peanut allergy. This is in line with what we expected to see based on other research linking allergies to genetic factors."),
           h4("Context"),
           p("Food allergies have both genetic and environmental factors, so we wanted to see if patients in this group with peanut allergies align with this trend. (Committee on Food Allergies: Global Burden, Causes, Treatment, Prevention, and Public Policy et al.)
             The source below indicates that this does have an impact."),
