@@ -6,10 +6,8 @@ library(dplyr)
 
 source("analysis.R")
 
-# Shared session visit counter
 visit_counter <- reactiveVal(0)
 
-# Custom Bootstrap 5 theme using your chart palette
 leap_theme <- bs_theme(
   version = 5,
   bg = "#F4F7FA",
@@ -21,7 +19,6 @@ leap_theme <- bs_theme(
   "navbar-bg" = "#2C7FB8"
 )
 
-# Reusable layout for all 9 plot pages
 plot_page_layout <- function(title_text, plot_id, description_text, context_text, source_url = NULL) {
   div(
     class = "page-wrapper",
@@ -33,7 +30,6 @@ plot_page_layout <- function(title_text, plot_id, description_text, context_text
       col_widths = c(8, 4),
       gap = "20px",
       
-      # Left: Expandable Chart Card
       card(
         full_screen = TRUE,
         class = "modern-card plot-card",
@@ -47,7 +43,6 @@ plot_page_layout <- function(title_text, plot_id, description_text, context_text
         )
       ),
       
-      # Right: Stacked Description & Context Cards
       div(
         class = "d-flex flex-column gap-3",
         card(
@@ -157,7 +152,7 @@ LEAPDisplay <- page_navbar(
     "))
   ),
   
-  # ================= HOME =================
+#homepage
   nav_panel(
     title = "Home",
     value = "home",
@@ -186,7 +181,6 @@ LEAPDisplay <- page_navbar(
         )
       ),
       
-      # Study Highlights KPI Row
       layout_columns(
         col_widths = c(4, 4, 4),
         gap = "16px",
@@ -209,7 +203,7 @@ LEAPDisplay <- page_navbar(
     )
   ),
   
-  # ================= INTENSITY =================
+#intensitycharts
   nav_menu(
     title = "Allergy Intensity",
     nav_panel(
@@ -257,7 +251,7 @@ LEAPDisplay <- page_navbar(
     )
   ),
   
-  # ================= OCCURRENCE =================
+#occurencecharts
   nav_menu(
     title = "Allergy Occurrence",
     nav_panel(
@@ -317,7 +311,7 @@ LEAPDisplay <- page_navbar(
     )
   ),
   
-  # ================= IMPACTS =================
+#impacts
   nav_panel(
     title = "Impacts",
     div(
@@ -344,7 +338,7 @@ LEAPDisplay <- page_navbar(
     )
   ),
   
-  # ================= ABOUT THE PROJECT =================
+#about
   nav_menu(
     title = "About",
     nav_panel(
@@ -437,7 +431,7 @@ LEAPDisplay <- page_navbar(
     )
   ),
   
-  # ================= CITATIONS =================
+#biblio
   nav_panel(
     title = "Citations",
     div(
@@ -461,7 +455,7 @@ LEAPDisplay <- page_navbar(
 )
 
 LEAPWork <- function(input, output, session) {
-  # Increment visit counter per session
+ 
   isolate({
     visit_counter(visit_counter() + 1)
   })
@@ -469,7 +463,6 @@ LEAPWork <- function(input, output, session) {
     visit_counter()
   })
   
-  # Home page quick-navigation buttons
   observeEvent(input$go_intensity, {
     nav_select("main_nav", selected = "int.BF")
   })
@@ -477,13 +470,11 @@ LEAPWork <- function(input, output, session) {
     nav_select("main_nav", selected = "occ.formula")
   })
   
-  # Intensity (wheal size) graphs
   output$bf_plot     <- renderPlot({ BFxP })
   output$food_plot   <- renderPlot({ FOODxP })
   output$cig_plot    <- renderPlot({ CIGxP })
   output$solids_plot <- renderPlot({ ESOLxP })
   
-  # Occurrence (allergic vs. non-allergic) graphs
   output$formula_plot <- renderPlot({ FORMxAL })
   output$smoke_plot   <- renderPlot({ SMOKxAL })
   output$birth_plot   <- renderPlot({ BIRTHxAL })
