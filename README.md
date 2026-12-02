@@ -1,105 +1,125 @@
 # Team4_Sec3_Lance_Mason
 
-# Read_me.file
+# README.md File
 
-## ParticipantId:The ID assigned to each participant to identify them across tables. 0
+## Contributors:
 
-## ParticipantVisit/Visit.x: The visit number the patient is on in for this study.
+### Lance Hebert, Mason Stanley, Professor Ferdous
 
-## COMPST.x: Study completion status
+## Data description:
 
-## FUDT.x: Date of Last Follow-Up
+### The data used in this study came from the LEAP study in between 2006 and 2009. This study enrolled patients from ages 4-11 months old. All participants were known to be at a high risk of allergy or known to be allergic to eggs. The subsets we used: We joined behavioral and family demographics of each patient with their results in the peanut allergy tests. Data cleaning and organization: Each graph we created used different columns of data. In many columns, missing data was its own indicator (which food allergies a parent had: N/A means none) For this reason we had to remove different patients with missing data on a graph by graph basis to be sure we could maximize the number of observations in each analysis. All data was collected from a single site at the King’s College Hospital in London, England
 
-## DISCFRS.x: Discontinued Follow-up Reason
+## Metadata:
 
-## AGE.x: Age (months)
+### Data was taken from the LEAP study and hosted on TrialShare.
 
-## SEX.x: Sex (1 = male, 2 = female)
+## Use of AI/LLM tools:
 
-## ETHNICP.x: Primary Ethnicity
+### Claude: We use AI for direction on how to format the shiny app and insert graphs and images. We also used AI to help with the formatting of some charts. We also used AI for troubleshooting. Each of these uses for AI, we refenced AI and then typed the code ourselves.
 
-## DAY0DT.x: Date of study day 0
+### Gemini: We submitted the final app to Gemini and told it “reformat the app using the current color palette while cleaning up the tabs.”
 
-## FDDT.x: Date of First Peanut Challenge
+## Column descriptions:
 
-## LVISDT.x: Last Recorded Visit Date
+### ParticipantId: The ID assigned to each participant to identify them across tables.
 
-## FLUPTMM.x: Follow up Time (months)
+### ParticipantVisit/Visit.x: The visit number the patient is on in for this study.
 
-## ASTREAT.x: As Treated Population
+### COMPST.x: Study completion status
 
-## PHASE: Study Phase
+### FUDT.x: Date of Last Follow-Up
 
-## SKPTDT: Allergens Skin Prick Test Date
+### DISCFRS.x: Discontinued Follow-up Reason
 
-## POSCWHL: Positive Control Wheal (mm)
+### AGE.x: Age (months)
 
-## POSCFLR: Positive Control Flare (mm)
+### SEX.x: Sex (1 = male, 2 = female)
 
-## NEGCWHL: Negative Control Wheal (mm)
+### ETHNICP.x: Primary Ethnicity
 
-## NEGCFLR: Negative Control Flare (MM)
+### DAY0DT.x: Date of study day 0
 
-## PNTWHL: Peanut Wheal (mm)
+### FDDT.x: Date of First Peanut Challenge
 
-## PNTFLR: Peanut Flare (mm)
+### LVISDT.x: Last Recorded Visit Date
 
-## FHMTHSM: Mother Smoke During Pregnancy?
+### FLUPTMM.x: Follow up Time (months)
 
-## SMKHSYN: Anyone Smoke in House?
+### ASTREAT.x: As Treated Population
 
-## CGRTNUM: Cigarettes Smoked in House per Week
+### PHASE: Study Phase
 
-## BRSFD: Participant Breastfed?
+### SKPTDT: Allergens Skin Prick Test Date
 
-## BRSFMON: Time Breastfed (months)
+### POSCWHL: Positive Control Wheal (mm)
 
-## EXBRSFD: Exclusively Breastfed?
+### POSCFLR: Positive Control Flare (mm)
 
-## EXBFMON: Time Exclusively Breastfed (months)
+### NEGCWHL: Negative Control Wheal (mm)
 
-## CRBRSFD: Currently Breastfed?
+### NEGCFLR: Negative Control Flare (MM)
 
-## FRMULA: Given Formula?
+### PNTWHL: Peanut Wheal (mm)
 
-## FRMLMON: Time on Formula (months)
+### PNTFLR: Peanut Flare (mm)
 
-## FRML1: Formula: Casein Dominant
+### FHMTHSM: Mother Smoke During Pregnancy?
 
-## FRML2: Formula: Whey Dominant
+### SMKHSYN: Anyone Smoke in House?
 
-## FRML3: Formula: Partial Hydrosylate
+### CGRTNUM: Cigarettes Smoked in House per Week
 
-## FRML4: Formula: Extensive Hydrosylate
+### BRSFD: Participant Breastfed?
 
-## FRML5: Formula: Amino Acid / Elemental
+### BRSFMON: Time Breastfed (months)
 
-## FRML6: Formula: Soya
+### EXBRSFD: Exclusively Breastfed?
 
-## FRML99: Formula: Other
+### EXBFMON: Time Exclusively Breastfed (months)
 
-## MOMECZ: Eczema (Mother)
+### CRBRSFD: Currently Breastfed?
 
-## DADECZ: Eczema (Father)
+### FRMULA: Given Formula?
 
-## MOMASTH: Asthma (Mother)
+### FRMLMON: Time on Formula (months)
 
-## DADASTH: Asthma (Father)
+### FRML1: Formula: Casein Dominant
 
-## MOMFD: Food Allergy (Mother)
+### FRML2: Formula: Whey Dominant
 
-## DADFD: Food Allergy (Father)
+### FRML3: Formula: Partial Hydrosylate
 
-## BFAGEST: Age at Cessation of Breastfeeding
+### FRML4: Formula: Extensive Hydrosylate
 
-## BFAGENA: Cessation Not Applicable
+### FRML5: Formula: Amino Acid / Elemental
 
-## MINAGE: Earliest Age Any Solid Introduced
+### FRML6: Formula: Soya
 
-## NFOODS: Number of Foods in Diet at Baseline
+### FRML99: Formula: Other
 
-## AGEYRS: Age calculated into years
+### MOMECZ: Eczema (Mother)
 
-## allergy_status: Categorical variable indicating whether a patient was allergic
+### DADECZ: Eczema (Father)
 
-## BIRTH: Type of Birth
+### MOMASTH: Asthma (Mother)
+
+### DADASTH: Asthma (Father)
+
+### MOMFD: Food Allergy (Mother)
+
+### DADFD: Food Allergy (Father)
+
+### BFAGEST: Age at Cessation of Breastfeeding
+
+### BFAGENA: Cessation Not Applicable
+
+### MINAGE: Earliest Age Any Solid Introduced
+
+### NFOODS: Number of Foods in Diet at Baseline
+
+### AGEYRS: Age calculated into years
+
+### allergy_status: Categorical variable indicating whether a patient was allergic
+
+### BIRTH: Type of Birth
