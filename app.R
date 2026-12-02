@@ -425,7 +425,7 @@ LEAPDisplay <- page_navbar(
         card(
           class = "modern-card accent-blue p-4",
           h2("Acknowledgements", class = "page-title"),
-          p("The creators are students of Washington and Lee University and used the facilities of the school to create this website. Professor Zannatul Ferdous developed the goal for this project and helped the creators with questions they ran into along the way. This research received no other funding.", class = "mb-0")
+          p("The creators are students of Washington and Lee University and used the facilities of the school to create this website. Professor Zannatul Ferdous developed the goal for this project and helped the creators with questions they ran into along the way. The Google Gemini Neon LLM model was used in the creation of this website. This research received no other funding.", class = "mb-0")
         )
       )
     )
